@@ -6,22 +6,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Listar chamadas ao backend
+      - name: Retornos dos getters
         run: |
           python3 - <<'PY'
           import re, pathlib
-          idx = pathlib.Path('Index.html').read_text(encoding='utf-8')
           cod = pathlib.Path('Código.gs').read_text(encoding='utf-8')
-          backend = set(re.findall(r'function\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(', cod))
-          strs = set(re.findall(r"['\"]([A-Za-z_][A-Za-z0-9_]{2,})['\"]", idx))
-          print('CHAMADAS_BACKEND:', sorted(backend & strs))
-          print('GOOGLE_RUN:', len(re.findall(r'google\.script\.run', idx)))
-          for m in sorted(set(re.findall(r'google\.script\.run[^;]{0,120}', idx)))[:20]:
-              print('RUN>', m.replace(chr(10),' ')[:160])
-          for pat in [r'function\s+(api|call|rpc|gs|backend)\b[^}]{0,400}', r'(api|call|rpc)\s*=\s*function[^}]{0,400}']:
-              for m in re.findall(pat, idx):
-                  print('WRAPPER>', str(m)[:200])
-          print('TITULO_PAGINAS:', sorted(set(re.findall(r'data-page=[\"\']([a-zA-Z-]+)', idx))))
-          print('NAV:', sorted(set(re.findall(r"showPage\(['\"]([a-zA-Z-]+)", idx))))
-          print('IDS:', sorted(set(re.findall(r'id=[\"\'](page-[a-zA-Z-]+|view-[a-zA-Z-]+|screen-[a-zA-Z-]+)', idx))))
+          idx = pathlib.Path('Index.html').read_text(encoding='utf-8')
+          alvos = 'boot entrar getPainel getFrota getMembers getCandidates getFinanceiro getGastos getCaixa getConfig getAnalise getLog getNotificacoes getUso avisosListar ocorrListar reembListar solicListar listarAcessos funcPortal funcMeus getSaude'.split()
+          for nome in alvos:
+              m = re.search(r'function\s+' + nome + r'\s*\([^)]*\)\s*\{', cod)
+              if m:
+                  trecho = cod[m.start():m.start()+900].replace(chr(10),' ')
+                  print('FUNC', nome, '>', trecho[:900])
+              for mm in list(re.finditer(r"rpc\('" + nome + r"'", idx))[:2]:
+                  print('USO', nome, '>', idx[mm.start():mm.start()+350].replace(chr(10),' '))
           PY
