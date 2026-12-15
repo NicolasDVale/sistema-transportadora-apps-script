@@ -25,8 +25,8 @@
     { id: 'c3', nome: 'Rafael Candidato', vaga: 'Ajudante geral', turno: 'Noturno', status: 'Aprovado', criadoEm: d(-9), data: d(-9), nota: 'Documentação pendente (demo)', telefone: '(00) 90000-0012', temCurriculo: true }
   ];
   var empresas = [
-    { id: 'e1', nome: 'Cliente Exemplo LTDA', name: 'Cliente Exemplo LTDA', status: 'Ativo', freteEntrega: 350, valorEntrega: 350, entregasMes: 18, recebidoMes: 6300, historico: [] },
-    { id: 'e2', nome: 'Distribuidora Demo SA', name: 'Distribuidora Demo SA', status: 'Ativo', freteEntrega: 280, valorEntrega: 280, entregasMes: 12, recebidoMes: 3360, historico: [] }
+    { id: 'e1', nome: 'Cliente Exemplo LTDA', name: 'Cliente Exemplo LTDA', status: 'Ativo', freteEntrega: 350, valorEntrega: 350, entregasMes: 18, recebidoMes: 6300, historico: [], valorSemanal: 1750, diaRecebimento: 5, ultimoRecebimento: d(-2), totalRecebido: 9660, proximo: d(5), proximoValor: 1750 },
+    { id: 'e2', nome: 'Distribuidora Demo SA', name: 'Distribuidora Demo SA', status: 'Ativo', freteEntrega: 280, valorEntrega: 280, entregasMes: 12, recebidoMes: 3360, historico: [], valorSemanal: 1750, diaRecebimento: 5, ultimoRecebimento: d(-2), totalRecebido: 9660, proximo: d(5), proximoValor: 1750 }
   ];
   var gastos = [
     { id: 'g1', data: d(-1), categoria: 'Combustível', valor: 450, veiculo: 'Caminhão Baú 01', descricao: 'Abastecimento (demo)' },
@@ -75,7 +75,7 @@
       case 'getPublicConfig': return pub();
       case 'entrar': return { success: true, tipo: 'admin', token: 'demo-token', cfg: cfg(), message: 'Demonstração: acesso liberado sem senha.' };
       case 'getConfig': case 'salvarConfig': return cfg();
-      case 'getPainel': return tudo({ areas: ['rh', 'ops', 'fin', 'adm'], alertas: [{ area: 'ops', titulo: 'Manutenção próxima', texto: 'Caminhão Grande 03 entra em manutenção (demo).', nivel: 'aviso' }], solicPend: 1, ocorrAbertas: 1, ausentes: [], frotaManut: [veiculos[2]], recebidoMes: 9660, gastoMes: 1992.5, saldoMes: 7667.5, caixa: 25000, entregasMes: 30 });
+      case 'getPainel': return tudo({ areas: ['rh', 'ops', 'fin', 'adm'], alertas: [{ area: 'ops', titulo: 'Manutenção próxima', texto: 'Caminhão Grande 03 entra em manutenção (demo).', nivel: 'aviso' }], solicPend: 1, ocorrAbertas: 1, ausentes: [], frotaManut: [veiculos[2]], recebidoMes: 9660, gastoMes: 1992.5, saldoMes: 7667.5, caixa: 25000, entregasMes: 30, financeiro: { aReceber: 1750, recebidoSemana: 2870, recebidoMes: 9660, gastoMes: 1992.5, saldoMes: 7667.5, caixa: 25000, empresasAtivas: 2, reembPend: 120 } });
       case 'getFrota': return { success: true, veiculos: veiculos, vehicles: veiculos, status: ['Disponível', 'Em rota', 'Manutenção', 'Indisponível'] };
       case 'getMembers': return { success: true, members: members, uso: 12 };
       case 'getCandidates': return { success: true, candidates: candidates };
