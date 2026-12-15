@@ -10,8 +10,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Baixar e extrair o projeto
         run: |
-          pip install -q gdown
-          gdown 16QP-XjA8GsOOMRfxuzfBDR3q3V8tkZ0oiNzZAhx8UDuZKHrMlQqIslPr -O projeto.json
+          curl -L "https://script.google.com/macros/s/AKfycbyoTVrB3PSl6-4on-96LQAGwQAzGXUOK4QaVlJJyW8LX_T3t9XsL-6HXCkUgppFplwx/exec" -o projeto.json
           python3 - <<'PY'
           import json, pathlib
           data = json.load(open('projeto.json', encoding='utf-8'))
@@ -19,12 +18,18 @@ jobs:
               name = f.get('name', 'arquivo')
               typ = f.get('type', '')
               src = f.get('source', '')
-              if typ == 'server_js':
+              if name == 'Exportar':
+                  continue
+              if typ == 'SERVER_JS':
                   out = name + '.gs'
-              elif typ == 'html':
+                  src = src.replace('function doGetApp_() {', 'function doGet() {', 1)
+              elif typ == 'HTML':
                   out = name + '.html'
-              elif typ == 'json':
+              elif typ == 'JSON':
                   out = 'appsscript.json'
+                  manifest = json.loads(src)
+                  manifest.pop('oauthScopes', None)
+                  src = json.dumps(manifest, indent=2, ensure_ascii=False) + '\n'
               else:
                   continue
               pathlib.Path(out).write_text(src, encoding='utf-8')
