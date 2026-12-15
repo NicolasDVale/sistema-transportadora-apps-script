@@ -75,7 +75,7 @@
       case 'getPublicConfig': return pub();
       case 'entrar': return { success: true, tipo: 'admin', token: 'demo-token', cfg: cfg(), message: 'Demonstração: acesso liberado sem senha.' };
       case 'getConfig': case 'salvarConfig': return cfg();
-      case 'getPainel': return tudo({ areas: ['rh', 'ops', 'fin', 'adm'], alertas: [{ area: 'ops', titulo: 'Manutenção próxima', texto: 'Caminhão Grande 03 entra em manutenção (demo).', nivel: 'aviso' }], solicPend: 1, ocorrAbertas: 1, ausentes: [], frotaManut: [veiculos[2]], recebidoMes: 9660, gastoMes: 1992.5, saldoMes: 7667.5, caixa: 25000, entregasMes: 30, financeiro: { aReceber: 1750, recebidoSemana: 2870, recebidoMes: 9660, gastoMes: 1992.5, saldoMes: 7667.5, caixa: 25000, empresasAtivas: 2, reembPend: 120 } });
+      case 'getPainel': return tudo({ areas: ['rh', 'ops', 'fin', 'adm'], alertas: [{ area: 'ops', titulo: 'Manutenção próxima', texto: 'Caminhão Grande 03 entra em manutenção (demo).', nivel: 'aviso' }], solicPend: 1, ocorrAbertas: 1, ausentes: [], frotaManut: [veiculos[2]], recebidoMes: 9660, gastoMes: 1992.5, saldoMes: 7667.5, caixa: 25000, entregasMes: 30, fin: { aReceber: 1750, recebidoSemana: 2870, recebidoMes: 9660, gastoMes: 1992.5, saldoMes: 7667.5, caixa: 25000, empresasAtivas: 2, reembPend: 120 } });
       case 'getFrota': return { success: true, veiculos: veiculos, vehicles: veiculos, status: ['Disponível', 'Em rota', 'Manutenção', 'Indisponível'] };
       case 'getMembers': return { success: true, members: members, uso: 12 };
       case 'getCandidates': return { success: true, candidates: candidates };
