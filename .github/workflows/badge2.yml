@@ -1,0 +1,29 @@
+name: CorrigirBadge
+on:
+  push:
+    paths: ['.github/workflows/badge2.yml']
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch index
+        run: |
+          python3 - <<'PY'
+          s=open('index.html',encoding='utf-8').read()
+          css='<style>/* Bolinha de notificações sobre o sino */#tbSino{position:relative;overflow:visible}#tbSino .bdg{position:absolute;top:-6px;right:-6px;z-index:5;pointer-events:none}</style>'
+          if '#tbSino{position:relative' not in s:
+              s=s.replace('</head>', css+'</head>', 1)
+          open('index.html','w',encoding='utf-8').write(s)
+          print('tbSino fix' , '#tbSino{position:relative' in s)
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git rm .github/workflows/badge2.yml
+          git add index.html
+          git commit -m 'Corrigir posição da bolinha de notificações sobre o sino'
+          git push
