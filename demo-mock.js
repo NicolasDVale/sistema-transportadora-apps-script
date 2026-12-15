@@ -61,7 +61,7 @@
     return out;
   }
   function financeiro() {
-    return { success: true, empresas: empresas, gastos: gastos, entradas: entradas, reembolsos: reembolsos, semanas: semanas(), recebidoSemana: 2870, recebidoMes: 9660, recebidoMesOp: 9660, gastoMes: 1992.5, saldoMes: 7667.5, caixa: 25000, cats: CATS, categorias: CATS, demo: true };
+    return { success: true, empresas: empresas, gastos: gastos, entradas: entradas, reembolsos: reembolsos, semanas: semanas(), recebidoSemana: 2870, recebidoMes: 9660, recebidoMesOp: 9660, gastoMes: 1992.5, saldoMes: 7667.5, caixa: 25000, aReceber: 1750, empresasAtivas: 2, reembPend: 120, cats: CATS, categorias: CATS, demo: true };
   }
   function tudo(extra) {
     var base = { success: true, message: 'Demonstração: alteração salva apenas neste navegador.', members: members, candidates: candidates, veiculos: veiculos, vehicles: veiculos, empresas: empresas, gastos: gastos, entradas: entradas, reembolsos: reembolsos, ocorrs: ocorrs, solics: solics, avisos: avisos, acessos: acessos, log: log, demo: true };
