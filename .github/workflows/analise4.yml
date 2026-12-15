@@ -1,0 +1,30 @@
+name: CorrigirFin
+on:
+  push:
+    paths: ['.github/workflows/analise4.yml']
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch
+        run: |
+          python3 - <<'PY'
+          s=open('demo-mock.js',encoding='utf-8').read()
+          kpis="kpis:{esperadoSemana:3150,ativos:2,recebidoSemana:2870,aReceber:1750,gastoSemana:582.5,gastoSemanaOp:582.5,lucroSemana:2287.5,recebidoMes:9660,gastoMes:1992.5,gastoMesOp:1992.5,ajusteMesGasto:0,lucroMes:7667.5},estimativa:{semanasRestantes:2,receitaProjetada:6300,gastoProjetado:1200,lucroProjetado:5100},catMes:{'Combustível':970,'Manutenção':890,'Pedágio':132.5},caixa:{saldo:25000,entradasMes:9660,saidasMes:1992.5},semanas:semanas().map(function(x,i){return{ini:x.ini,fim:x.fim,label:x.label,recebido:2100+i*120,gasto:380+i*25};}),empresas:empresas,reembPend:120,"
+          for old in ['fin:{aReceber:1750','fin: { aReceber: 1750','financeiro:{aReceber:1750']:
+              n=s.count(old)
+              print(old,n)
+              s=s.replace(old, old.split('{')[0]+'{'+kpis+'aReceber:1750')
+          open('demo-mock.js','w',encoding='utf-8').write(s)
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git rm .github/workflows/analise4.yml
+          git add demo-mock.js
+          git commit -m 'Aninhar KPIs no fin demo'
+          git push
