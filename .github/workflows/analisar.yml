@@ -1,23 +1,32 @@
-name: Analisar chamadas
+name: Gerar site demo
 on:
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
-  analisar:
+  gerar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Retornos dos getters
+      - name: Gerar index.html estatico
         run: |
           python3 - <<'PY'
-          import re, pathlib
-          cod = pathlib.Path('Código.gs').read_text(encoding='utf-8')
-          idx = pathlib.Path('Index.html').read_text(encoding='utf-8')
-          alvos = 'boot entrar getPainel getFrota getMembers getCandidates getFinanceiro getGastos getCaixa getConfig getAnalise getLog getNotificacoes getUso avisosListar ocorrListar reembListar solicListar listarAcessos funcPortal funcMeus getSaude'.split()
-          for nome in alvos:
-              m = re.search(r'function\s+' + nome + r'\s*\([^)]*\)\s*\{', cod)
-              if m:
-                  trecho = cod[m.start():m.start()+900].replace(chr(10),' ')
-                  print('FUNC', nome, '>', trecho[:900])
-              for mm in list(re.finditer(r"rpc\('" + nome + r"'", idx))[:2]:
-                  print('USO', nome, '>', idx[mm.start():mm.start()+350].replace(chr(10),' '))
+          import pathlib, re
+          html = pathlib.Path('Index.html').read_text(encoding='utf-8')
+          tag = '<script src="demo-mock.js"></script>'
+          if 'demo-mock.js' not in html:
+              if '</head>' in html:
+                  html = html.replace('</head>', tag + '\n</head>', 1)
+              else:
+                  html = tag + '\n' + html
+          pathlib.Path('index.html').write_text(html, encoding='utf-8')
+          print('index.html', len(html))
           PY
+          rm .github/workflows/analisar.yml
+      - name: Commit do site demo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Adicionar site demo estatico para GitHub Pages"
+          git push
