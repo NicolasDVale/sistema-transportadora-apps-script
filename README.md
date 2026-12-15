@@ -1,5 +1,7 @@
 # Sistema de Transportadora — Google Apps Script
 
+> **Contexto:** sistema de gestão construído para uma comunidade de **roleplay no SA-MP** (San Andreas Multiplayer). A empresa é fictícia, mas a gestão é de verdade: frota, motoristas, entregas e contratos semanais, financeiro, RH/candidatos, ocorrências, solicitações e alertas no Discord — tudo rodando em Google Apps Script, com demo pública em GitHub Pages usando dados fictícios.
+
 ## Site de demonstração (GitHub Pages)
 
 **[https://nicolasdvale.github.io/sistema-transportadora-apps-script/](https://nicolasdvale.github.io/sistema-transportadora-apps-script/)**
