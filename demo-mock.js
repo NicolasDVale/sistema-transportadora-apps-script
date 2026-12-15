@@ -25,8 +25,8 @@
     { id: 'c3', nome: 'Rafael Candidato', vaga: 'Ajudante geral', turno: 'Noturno', status: 'Aprovado', criadoEm: d(-9), data: d(-9), nota: 'Documentação pendente (demo)', telefone: '(00) 90000-0012', temCurriculo: true }
   ];
   var empresas = [
-    { id: 'e1', nome: 'Cliente Exemplo LTDA', name: 'Cliente Exemplo LTDA', status: 'Ativo', freteEntrega: 350, valorEntrega: 350, entregasMes: 18, recebidoMes: 6300, historico: [], valorSemanal: 1750, diaRecebimento: 5, ultimoRecebimento: d(-2), totalRecebido: 9660, proximo: d(5), proximoValor: 1750 },
-    { id: 'e2', nome: 'Distribuidora Demo SA', name: 'Distribuidora Demo SA', status: 'Ativo', freteEntrega: 280, valorEntrega: 280, entregasMes: 12, recebidoMes: 3360, historico: [], valorSemanal: 1750, diaRecebimento: 5, ultimoRecebimento: d(-2), totalRecebido: 9660, proximo: d(5), proximoValor: 1750 }
+    { id: 'e1', nome: 'Cliente Exemplo LTDA', name: 'Cliente Exemplo LTDA', status: 'Ativo', freteEntrega: 350, valorEntrega: 350, entregasMes: 18, recebidoMes: 6300, valor: 1750, valorSemanal: 1750, dia: 6, diaSemana: 6, ultimo: '2026-12-12', total: 7000, historico: [], valorSemanal: 1750, diaRecebimento: 5, ultimoRecebimento: d(-2), totalRecebido: 9660, proximo: d(5), proximoValor: 1750 },
+    { id: 'e2', nome: 'Distribuidora Demo SA', name: 'Distribuidora Demo SA', status: 'Ativo', freteEntrega: 280, valorEntrega: 280, entregasMes: 12, recebidoMes: 3360, valor: 1750, valorSemanal: 1750, dia: 6, diaSemana: 6, ultimo: '2026-12-12', total: 7000, historico: [], valorSemanal: 1750, diaRecebimento: 5, ultimoRecebimento: d(-2), totalRecebido: 9660, proximo: d(5), proximoValor: 1750 }
   ];
   var gastos = [
     { id: 'g1', data: d(-1), categoria: 'Combustível', valor: 450, veiculo: 'Caminhão Baú 01', descricao: 'Abastecimento (demo)' },
