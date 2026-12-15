@@ -1,0 +1,27 @@
+name: BadgeAnalise
+on:
+  push:
+    paths: ['.github/workflows/badge1.yml']
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Contextos
+        run: |
+          python3 - <<'PY'
+          import re
+          s=open('index.html',encoding='utf-8').read()
+          for termo in ['Notificações','notif','badge','sino','bell']:
+              for m in list(re.finditer(termo,s,re.I))[:6]:
+                  print('---',termo, s[max(0,m.start()-350):m.start()+350].replace(chr(10),' '))
+          PY
+      - name: Remover
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git rm .github/workflows/badge1.yml
+          git commit -m 'Remover análise badge'
+          git push
