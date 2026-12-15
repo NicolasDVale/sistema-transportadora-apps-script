@@ -1,0 +1,39 @@
+name: Importar Apps Script
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  importar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Baixar e extrair o projeto
+        run: |
+          curl -L "https://drive.google.com/uc?export=download&id=16QP-XjA8GsOOMRfxuzfBDR3q3V8tkZ0oiNzZAhx8UDuZKHrMlQqIslPr" -o projeto.json
+          python3 - <<'PY'
+          import json, pathlib
+          data = json.load(open('projeto.json', encoding='utf-8'))
+          for f in data.get('files', []):
+              name = f.get('name', 'arquivo')
+              typ = f.get('type', '')
+              src = f.get('source', '')
+              if typ == 'server_js':
+                  out = name + '.gs'
+              elif typ == 'html':
+                  out = name + '.html'
+              elif typ == 'json':
+                  out = 'appsscript.json'
+              else:
+                  continue
+              pathlib.Path(out).write_text(src, encoding='utf-8')
+              print(out, len(src))
+          PY
+          rm projeto.json .github/workflows/importar-apps-script.yml
+      - name: Commit dos arquivos extraidos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Adicionar codigo do sistema da transportadora (sanitizado)"
+          git push
