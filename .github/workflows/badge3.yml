@@ -1,0 +1,32 @@
+name: NormalizarBadge
+on:
+  push:
+    paths: ['.github/workflows/badge3.yml']
+jobs:
+  a:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch
+        run: |
+          python3 - <<'PY'
+          import re
+          s=open('index.html',encoding='utf-8').read()
+          for m in list(re.finditer(r'\.bdg',s))[:8]:
+              print(s[max(0,m.start()-200):m.start()+200].replace(chr(10),' '))
+          css='<style>/* Bolinha sempre sobre o sino, selecionado ou nao */#tbSino,.ib:has(>.bdg),button:has(>.bdg),a:has(>.bdg),.ni:has(>.bdg){position:relative!important;overflow:visible!important;transform:none!important}#tbSino .bdg,button>.bdg,a>.bdg,.ni>.bdg{position:absolute!important;top:-6px!important;right:-6px!important;left:auto!important;bottom:auto!important;z-index:5;pointer-events:none;transform:none!important}</style>'
+          if 'Bolinha sempre sobre o sino' not in s:
+              s=s.replace('</head>',css+'</head>',1)
+          open('index.html','w',encoding='utf-8').write(s)
+          print('ok','Bolinha sempre sobre o sino' in s)
+          PY
+      - name: Commit
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git rm .github/workflows/badge3.yml
+          git add index.html
+          git commit -m 'Normalizar bolinha de notificações nos dois estados'
+          git push
