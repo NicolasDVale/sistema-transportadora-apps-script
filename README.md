@@ -1,5 +1,11 @@
 # Sistema de Transportadora — Google Apps Script
 
+## Site de demonstração (GitHub Pages)
+
+**[https://nicolasdvale.github.io/sistema-transportadora-apps-script/](https://nicolasdvale.github.io/sistema-transportadora-apps-script/)**
+
+O site no ar é uma **demonstração estática**: `index.html` + `demo-mock.js` rodam só no navegador, com dados fictícios da "Transportadora Exemplo", sem senha, sem webhook e sem dados reais. As telas (painel, frota/operação, motoristas/RH, entregas, financeiro e configurações) são navegáveis com dados de exemplo. O **backend completo** (persistência, Discord, contratos) continua sendo o Google Apps Script (`Código.gs` + `Index.html`), configurado como descrito abaixo.
+
 Aplicação web de gestão para uma transportadora, construída inteiramente com **Google Apps Script** (backend) e **HTML/CSS/JavaScript** (frontend servido pelo HtmlService). O sistema centraliza a operação logística e administrativa e envia alertas e registros para canais do **Discord** via webhooks.
 
 > Versão publicada com dados de exemplo: nome da empresa, senha padrão e configurações sensíveis foram removidos/sanitizados. Nenhum webhook, token ou dado pessoal real acompanha este repositório.
